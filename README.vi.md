@@ -93,4 +93,11 @@ Thành phần bên thứ ba đi kèm: [three.js](https://threejs.org) (MIT, [gi�
 
 ## Giấy phép
 
-Chưa chọn giấy phép cho các file của dự án. Trong lúc chờ, vui lòng hỏi trước khi dùng lại.
+| File | Giấy phép |
+|---|---|
+| Mã nguồn, trừ hai script CAD ở dòng dưới | [MIT](LICENSE) |
+| Phần cứng do dự án thiết kế: script CAD `wrist_6dof/wrist_cad.py` và `wrist_6dof/covers_cad.py`, file STEP và STL, lưới 3D, sơ đồ mạch | [CC BY-SA 4.0](LICENSE-HARDWARE) |
+| Sách lắp ráp, hướng dẫn, ảnh và ảnh động | [CC BY-SA 4.0](LICENSE-HARDWARE) |
+| three.js và phông Barlow đi kèm | Giấy phép riêng, liên kết ở trên |
+
+Hai giấy phép này chỉ áp dụng cho phần do dự án tạo ra, không cấp quyền gì đối với thiết kế gốc của Mad Scientist, kể cả khi thiết kế đó xuất hiện trong ảnh dựng, sách lắp ráp hay lưới 3D đơn giản hoá.

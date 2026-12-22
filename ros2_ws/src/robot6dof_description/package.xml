@@ -5,7 +5,8 @@
   <version>0.1.0</version>
   <description>URDF, meshes and RViz launch for the robot6dof desktop arm (generated from the CAD assembly).</description>
   <maintainer email="maintainer@example.com">robot6dof maintainer</maintainer>
-  <license>TODO: License declaration</license>
+  <license>MIT</license>
+  <license>CC-BY-SA-4.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

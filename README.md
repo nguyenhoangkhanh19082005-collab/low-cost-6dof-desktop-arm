@@ -155,4 +155,11 @@ Bundled third-party work: [three.js](https://threejs.org) (MIT, [licence](digita
 
 ## Licence
 
-No licence has been chosen for this project's own files yet. Until one is added, please ask before reusing them. Credits and third-party licences above apply either way.
+| Files | Licence |
+|---|---|
+| Source code, except the CAD scripts below | [MIT](LICENSE) |
+| Hardware designed in this project: the CAD scripts `wrist_6dof/wrist_cad.py` and `wrist_6dof/covers_cad.py`, STEP and STL files, 3D meshes, wiring diagrams | [CC BY-SA 4.0](LICENSE-HARDWARE) |
+| Manuals, guides, images and animations | [CC BY-SA 4.0](LICENSE-HARDWARE) |
+| Bundled three.js and Barlow | Their own licences, linked above |
+
+These licences cover this project's own work only. They grant no rights to Mad Scientist's original design, including where it appears in renders, manuals or simplified meshes.
