@@ -26,6 +26,7 @@ float g_vbus = NAN;
 float g_fbDeg[6] = {NAN, NAN, NAN, NAN, NAN, NAN};
 bool g_fbOk = false;
 uint32_t g_lastSave = 0;
+bool g_railLost = false;   // servo supply missing (only with kVbusSensePin): pulses are off until it returns
 motion::Pose g_savedPose;
 int g_savedStep = -2;
 
@@ -70,13 +71,23 @@ void outputsOff() {
 
 void saveSessionNow() {
   g_session.pose = g_ctl.commanded();
-  g_session.programStep = g_mode == Mode::kPlaying ? g_ctl.currentTag() : -1;
-  g_session.playing = g_mode == Mode::kPlaying;
-  g_session.loop = g_playLoop;
+  // During boot and recovery the record still describes the interrupted work: keep it for "resume".
+  if (g_mode != Mode::kBoot && g_mode != Mode::kRecovery) {
+    const bool playing = g_mode == Mode::kPlaying;
+    const int tag = g_ctl.currentTag();
+    if (!playing) g_session.programStep = -1;
+    else if (tag >= 0 || !g_session.playing) g_session.programStep = tag;   // -1 = lifting before a resume
+    g_session.playing = playing;
+    g_session.loop = g_playLoop;
+  }
   persist::saveSession(g_session);
   g_savedPose = g_session.pose;
   g_savedStep = g_session.programStep;
   g_lastSave = millis();
+}
+
+float readVbus() {
+  return analogReadMilliVolts(cfg::kVbusSensePin) / 1000.0f * cfg::kVbusDivider;
 }
 
 bool poseChanged(const motion::Pose& a, const motion::Pose& b) {
@@ -187,7 +198,11 @@ void begin() {
 
   // 2. Command that pose before any pulse goes out, then wake the servos one by one.
   g_ctl.begin(start, cal);
-  softStart();
+  if (cfg::kVbusSensePin >= 0) g_vbus = readVbus();
+  if (cfg::kVbusSensePin >= 0 && g_vbus < cfg::kVbusLowVolts)
+    g_railLost = true;   // USB powered first: service() wakes the servos when the 6 V supply is on
+  else
+    softStart();
 
   // 3. Mark the session as running: an unexpected power cut from now on is detectable.
   g_session.clean = false;
@@ -219,31 +234,40 @@ void service() {
   const uint32_t now = millis();
   // ---- supply monitor: save the session the moment the servo rail collapses
   if (cfg::kVbusSensePin >= 0) {
-    g_vbus = analogReadMilliVolts(cfg::kVbusSensePin) / 1000.0f * cfg::kVbusDivider;
-    static uint32_t lowSince = 0;
-    static bool seenGood = false;   // ignore a sensor that was never connected
-    if (g_vbus > cfg::kVbusLowVolts + 0.5f) seenGood = true;
-    if (seenGood && g_outputs && g_vbus < cfg::kVbusLowVolts) {
-      if (!lowSince) lowSince = now;
-      if (now - lowSince > 30) {
-        Lock l;
-        saveSessionNow();
-        g_ctl.stop();
-        g_mode = Mode::kRecovery;   // when the rail returns, the operator decides how to continue
-        lowSince = 0;
-      }
-    } else {
-      lowSince = 0;
+    g_vbus = readVbus();
+    static uint32_t since = 0;   // start of the current low (or, after a loss, good) spell
+    const bool change = g_railLost ? g_vbus > cfg::kVbusLowVolts + 0.5f : g_outputs && g_vbus < cfg::kVbusLowVolts;
+    if (!change) {
+      since = 0;
+    } else if (!since) {
+      since = now ? now : 1;
+    } else if (!g_railLost && now - since > 30) {
+      Lock l;
+      saveSessionNow();             // once, while the mode still tells what was running
+      g_ctl.stop();
+      g_shutdownPending = false;
+      g_playNext = -1;
+      g_mode = Mode::kRecovery;     // when the rail returns, the operator decides how to continue
+      outputsOff();                 // no pulses: the servos must not all jump when the rail returns
+      g_railLost = true;
+      since = 0;
+    } else if (g_railLost && now - since > 500) {
+      Lock l;
+      softStart();
+      g_railLost = false;
+      since = 0;
     }
   }
   // ---- stop button: short press = stop, hold 2 s = park
   if (cfg::kButtonPin >= 0) {
     static uint32_t pressedAt = 0;
-    static bool parked = false;
+    static bool stopped = false, parked = false;
     const bool down = digitalRead(cfg::kButtonPin) == LOW;
     if (down && !pressedAt) {
-      pressedAt = now;
-      parked = false;
+      pressedAt = now ? now : 1;
+      stopped = parked = false;
+    } else if (down && !stopped && now - pressedAt > 40) {   // debounced: opening a COM port can blip GPIO0
+      stopped = true;
       Lock l;
       stop();
     } else if (down && !parked && now - pressedAt > 2000) {
@@ -271,7 +295,7 @@ void service() {
     outputsOff();
     return;
   }
-  if (g_mode == Mode::kParked || g_mode == Mode::kBoot) return;
+  if (g_mode == Mode::kParked || g_mode == Mode::kBoot || g_mode == Mode::kRecovery) return;
   const bool moving = g_ctl.busy();
   const int step = g_mode == Mode::kPlaying ? g_ctl.currentTag() : -1;
   const bool due = moving ? (now - g_lastSave > cfg::kSessionSavePeriodMs) : true;
@@ -290,6 +314,10 @@ bool feedback(float deg[6]) {
 }
 
 bool acceptMotion(String& err) {
+  if (g_railLost) {
+    err = "servo supply is off";
+    return false;
+  }
   switch (g_mode) {
     case Mode::kRecovery: err = "power was lost: choose resume, park or dismiss first"; return false;
     case Mode::kParked: err = "servos are off: send power_on first"; return false;
@@ -353,6 +381,10 @@ bool powerOn(String& err) {
     err = "servos are already on";
     return false;
   }
+  if (cfg::kVbusSensePin >= 0 && g_vbus < cfg::kVbusLowVolts) {
+    err = "servo supply is off";
+    return false;
+  }
   g_ctl.resetTo(g_ctl.commanded());
   softStart();
   g_session.clean = false;
@@ -366,6 +398,14 @@ bool recover(const String& action, String& err) {
     err = "not in recovery";
     return false;
   }
+  if (action != "resume" && action != "park" && action != "dismiss") {
+    err = "action must be resume, park or dismiss";
+    return false;
+  }
+  if (g_railLost) {
+    err = "servo supply is off";
+    return false;
+  }
   if (action == "dismiss") {
     g_mode = Mode::kIdle;
     return true;
@@ -374,17 +414,8 @@ bool recover(const String& action, String& err) {
   String e;
   retreatUp(40, e);   // best effort: lift the gripper clear of whatever it was touching
   if (action == "park") return g_ctl.moveJoints(parkPose(), 0.7f, -1, err);
-  if (action == "resume") {
-    if (!g_session.playing || g_session.programStep < 0) {
-      g_mode = Mode::kIdle;
-      return true;
-    }
-    g_mode = Mode::kIdle;
-    return play(g_session.programStep, g_session.loop, err);
-  }
-  g_mode = Mode::kRecovery;
-  err = "action must be resume, park or dismiss";
-  return false;
+  if (!g_session.playing || g_session.programStep < 0) return true;   // no program was running: just lifted
+  return play(g_session.programStep, g_session.loop, err);
 }
 
 int programLength() { return g_progLen; }

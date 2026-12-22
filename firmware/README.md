@@ -7,6 +7,8 @@ Firmware điều khiển 6 servo, giải động học ngay trên ESP32-S3 và p
 | Hạng mục | Trạng thái |
 |---|---|
 | Biên dịch PlatformIO (espressif32 6.9.0, Arduino core 2.x) | **Đã kiểm chứng**: không cảnh báo, RAM 17 %, Flash 28 % |
+| Biên dịch Arduino IDE (core esp32 3.3.7) | **Đã kiểm chứng**: `robot6dof` và `set_90`, không lỗi |
+| Khôi phục mất điện, mất nguồn servo, nút dừng (`robot.cpp`) | **Đã kiểm chứng** trên máy tính với đồng hồ và flash giả lập |
 | Động học C++ so với mô hình Python | **Đã kiểm chứng** trên 1 398 vectơ: sai số FK 7,9·10⁻⁵ mm (float) |
 | Ảnh LittleFS chứa giao diện (1,23 MB nén) | **Đã kiểm chứng**: dựng được, chiếm 24 % phân vùng |
 | Chạy trên ESP32-S3 thật, servo thật | **Chưa kiểm chứng** (chưa lắp phần cứng) |
@@ -61,6 +63,10 @@ Hai tuỳ chọn đầu chỉ cần điện trở và dây. Mục đọc góc ph
 
 ## 3. Nạp firmware và giao diện
 
+**Dùng Arduino IDE:** làm theo [HUONG_DAN_NAP_VA_CHAY_ROBOT.md](../HUONG_DAN_NAP_VA_CHAY_ROBOT.md). Sketch ở `arduino/robot6dof`, sinh từ mã nguồn trong thư mục này bằng `make_arduino_sketch.py`. Sketch `arduino/set_90` đưa servo về 90° để lắp.
+
+**Dùng PlatformIO:**
+
 ```powershell
 pip install platformio
 python digital_twin/build.py           # nén giao diện vào firmware/data
@@ -88,7 +94,7 @@ Chế độ USB dùng Web Serial, chỉ có trên Chrome và Edge, và chỉ khi
 
 - Đóng PlatformIO monitor, Arduino Serial Monitor trước. Mỗi cổng COM chỉ một chương trình mở được.
 - ROS 2 dùng đúng cổng và giao thức này (xem `docs/ROS2.md`).
-- Nếu mạch tự khởi động lại mỗi lần bấm USB, hãy cắm sang cổng `USB` của mạch. Giao diện giữ chân RTS ở mức nhả để tránh reset, nhưng điều này **chưa thử trên mạch thật**.
+- Nếu mạch tự khởi động lại mỗi lần bấm USB, hãy cắm sang cổng `USB` của mạch. Giao diện nhả cả RTS (chân reset) và DTR (chân BOOT), nhưng điều này **chưa thử trên mạch thật**.
 - **Nối chung GND** giữa ESP32 và nguồn servo vẫn bắt buộc.
 
 **Đổi mật khẩu Wi-Fi riêng** (`kApPassword` trong `config.h`) trước khi dùng ở nơi đông người.
@@ -141,7 +147,7 @@ Việc nhấc lên trước giúp kẹp không kéo lê vật hay cạ mặt bà
 ### Giới hạn cần biết
 
 - Khi không lắp mạch đo điện áp, tư thế lưu có thể cũ tới 2 s. Nếu mất điện giữa một động tác nhanh, cú giật lúc khởi động có thể dài hơn. Lắp cầu chia điện áp (2 điện trở) để lưu ngay lúc mất điện.
-- **Khi ESP32 lấy điện từ laptop qua USB**, mất điện nguồn tổ ong chỉ làm tắt servo, còn ESP32 vẫn chạy. Nếu không lắp cầu chia đo điện áp, firmware không biết servo đã mất điện. Nó vẫn tiếp tục chương trình, và khi điện về thì servo lao thẳng tới góc đang lệnh. Vì vậy **nên lắp cầu chia 10 kΩ / 3,3 kΩ** (2 điện trở) khi dùng USB. Có cầu chia, firmware dừng ngay và chờ bạn chọn cách khôi phục như mục trên.
+- **Khi ESP32 lấy điện từ laptop qua USB**, mất điện nguồn tổ ong chỉ làm tắt servo, còn ESP32 vẫn chạy. Nếu không lắp cầu chia đo điện áp, firmware không biết servo đã mất điện. Nó vẫn tiếp tục chương trình, và khi điện về thì servo lao thẳng tới góc đang lệnh. Vì vậy **nên lắp cầu chia 10 kΩ / 3,3 kΩ** (2 điện trở) khi dùng USB. Có cầu chia, firmware dừng ngay, ngừng phát xung, và khi nguồn trở lại thì bật từng servo một rồi chờ bạn chọn cách khôi phục như mục trên.
 - Muốn ESP32 kịp lưu thì nó phải còn điện lâu hơn servo vài chục ms. Cấp ESP32 từ mạch hạ áp riêng, thêm diode và tụ 1000 µF ở đầu vào 5 V của ESP32.
 - Flash chịu khoảng 100 000 lần xoá. Với nhịp ghi 2 s khi đang chạy, phân vùng NVS dùng được khoảng 6 năm nếu robot chạy 4 giờ mỗi ngày.
 - Vật đang kẹp có thể rơi khi mất điện. Firmware không biết điều này.
@@ -158,4 +164,4 @@ Việc nhấc lên trước giúp kẹp không kéo lê vật hay cạ mặt bà
 | `src/robot.*` | Máy trạng thái: khởi động, khôi phục, chương trình, nút bấm, giám sát nguồn |
 | `src/protocol.*` | Giao thức JSON |
 | `src/net.*` | Wi-Fi, máy chủ web, WebSocket |
-| `test/host/` | Kiểm thử trên máy tính: động học C++ và bộ điều khiển chuyển động (`motion.cpp`), đối chiếu với bản JS: `python test/host/run_host_test.py` |
+| `test/host/` | Kiểm thử trên máy tính: động học C++, bộ điều khiển chuyển động (`motion.cpp`, đối chiếu với bản JS) và khôi phục mất điện (`robot.cpp`): `python test/host/run_host_test.py` |

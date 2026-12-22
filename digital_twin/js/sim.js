@@ -227,6 +227,7 @@ export class SimRobot {
       case "power_on": if (this.mode !== "parked") fail("servos are already on"); else { this.outputs = true; this.mode = "idle"; } break;
       case "recover": {
         if (this.mode !== "recovery") { fail("not in recovery"); break; }
+        if (!["resume", "park", "dismiss"].includes(o.action)) { fail("action must be resume, park or dismiss"); break; }
         this.mode = "moving";
         const f = K.forward(this.cmd.q, this.cmd.j6);
         this.moveLinear(K.vec.add(f.tcp, [0, 0, 40]), f.approach, this.cmd.j6, 30);

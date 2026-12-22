@@ -159,5 +159,5 @@ GND chung: GND nguồn, GND 2 mạch hạ áp, GND servo, GND ESP32 nối chung
 
 **Thứ tự an toàn khi lắp lần đầu:**
 1. Chỉnh 2 mạch hạ áp bằng VOM khi **chưa** nối tải: 6.0V và 5.0V.
-2. Cắm ESP32, nạp code đặt cả 6 servo về 90°.
+2. Cắm ESP32, nạp sketch `firmware/arduino/set_90` để đưa cả 6 servo về 90°.
 3. Cắm từng servo một, kiểm tra quay êm rồi mới lắp lên cánh tay.

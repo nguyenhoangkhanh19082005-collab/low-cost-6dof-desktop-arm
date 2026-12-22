@@ -37,6 +37,8 @@ const ERR_TEXT = {
   "bad step index": "Điểm này không còn trong chương trình.",
   "not in recovery": "Robot không ở chế độ chờ xử lý mất điện.",
   "servos are already on": "Servo đang bật sẵn.",
+  "servo supply is off": "Nguồn 6 V của servo đang tắt. Bật nguồn rồi thử lại.",
+  "calibration values out of range": "Số hiệu chỉnh không hợp lệ (hệ số 0,5–2; TRIM trong ±45°). Chưa lưu.",
   "gripper out of range": "Độ mở kẹp ngoài khoảng cho phép.",
   "approach direction change too large for a straight move": "Hướng kẹp đổi quá nhiều để đi thẳng. Dùng Di chuyển.",
   "target too close to the J1 axis": "Điểm quá sát trục đế.",

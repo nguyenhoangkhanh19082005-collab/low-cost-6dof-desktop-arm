@@ -7,9 +7,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Fake port: replies to every command like the firmware, delivered in awkward chunks.
 class FakePort {
-  constructor() { this.signals = null; this.written = []; }
+  constructor() { this.signals = null; this.levels = []; this.written = []; }
   async open(opts) { this.baud = opts.baudRate; }
-  async setSignals(s) { this.signals = s; }
+  // Chrome opens a port with both lines asserted; every change is a level the board sees
+  async setSignals(s) {
+    this.signals = { dataTerminalReady: true, requestToSend: true, ...this.signals, ...s };
+    this.levels.push({ ...this.signals });
+  }
   async close() { this.closedPort = true; }
   start() {
     const enc = new TextEncoder();
@@ -42,7 +46,8 @@ const seen = [];
 link.onMessage((m) => seen.push(m));
 await sleep(20);
 expect(port.baud === 115200, "opens at 115200 baud");
-expect(port.signals && port.signals.requestToSend === false, "keeps RTS released so the board is not reset");
+expect(port.signals && !port.signals.requestToSend && !port.signals.dataTerminalReady, "releases RTS and DTR (reset and BOOT)");
+expect(port.levels.every((l) => !(l.requestToSend && !l.dataTerminalReady)), "never passes through the reset state");
 expect(port.written[0]?.cmd === "serial_status" && port.written[0].on === true, "asks the robot for 20 Hz status lines");
 
 port.push("ESP-ROM:esp32s3-20210327\r\nrst:0x1 (POWERON),boot:0x8\r\n");   // boot log noise

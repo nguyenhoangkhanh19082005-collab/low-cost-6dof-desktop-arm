@@ -151,4 +151,6 @@ def build(src, dst, title):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], sys.argv[2], "Danh sách mua sắm - cánh tay robot 6 bậc")
+    with open(sys.argv[1], encoding="utf-8") as f:
+        heading = next((ln[2:].strip() for ln in f if ln.startswith("# ")), "robot6dof")
+    build(sys.argv[1], sys.argv[2], heading)

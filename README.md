@@ -43,6 +43,7 @@ The screenshot uses the full CAD shapes. A fresh clone shows the four original p
 | Buy the parts | [Shopping list](DANH_SACH_MUA_SAM.md) |
 | Assemble the arm | [Assembly manual, 26 pages](HUONG_DAN_LAP_RAP_ROBOT_6DOF.pdf) and [22 step animations](wrist_6dof/out/huong_dan_lap/gif) |
 | Wire and solder the controller | [Wiring diagrams](SO_DO_MACH_DIEN_ROBOT_6DOF.pdf) |
+| Flash with the Arduino IDE and run the arm for the first time | [First-run guide](HUONG_DAN_NAP_VA_CHAY_ROBOT.md) (Vietnamese) |
 | Flash and operate the ESP32-S3 | [Firmware guide](firmware/README.md) |
 | Send commands from my own program | [JSON protocol](firmware/PROTOCOL.md) |
 | Understand the maths | [Kinematics](kinematics/README.md) |
@@ -107,7 +108,7 @@ Things worth a look:
 | Path | Contents |
 |---|---|
 | [`digital_twin/`](digital_twin/README.md) | Browser interface (three.js) with a simulator |
-| [`firmware/`](firmware/README.md) | ESP32-S3 firmware (PlatformIO), protocol, wiring |
+| [`firmware/`](firmware/README.md) | ESP32-S3 firmware (PlatformIO and Arduino IDE), protocol, wiring |
 | [`kinematics/`](kinematics/README.md) | Solver, collision model, statics, calibration, exporters |
 | [`wrist_6dof/`](wrist_6dof/HUONG_DAN_CO_TAY.md) | Parametric CAD (CadQuery) of the wrist and gripper, manual generator, STEP files |
 | [`vision/`](vision/README.md) | Camera-to-robot geometry, pick planning, HALCON detection |

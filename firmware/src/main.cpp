@@ -11,10 +11,28 @@
 #include "protocol.h"
 #include "robot.h"
 
+// Port names differ between ESP32 Arduino core 2.x and 3.x, and with "USB CDC On Boot".
+#if !ARDUINO_USB_MODE
+#error "Set Tools > USB Mode to: Hardware CDC and JTAG"
+#endif
+#if ARDUINO_USB_CDC_ON_BOOT
+#define UART_PORT Serial0
+#else
+#define UART_PORT Serial
+#endif
+#if ARDUINO_USB_CDC_ON_BOOT
+#define USB_PORT Serial
+#elif ESP_ARDUINO_VERSION_MAJOR >= 3
+static HWCDC usbPort;   // core 3.x creates its own object only with "USB CDC On Boot"
+#define USB_PORT usbPort
+#else
+#define USB_PORT USBSerial
+#endif
+
 namespace {
 
 // One JSON command per line. Two USB links are served side by side: the "UART" Type-C port
-// (USB-to-serial bridge, `Serial`) and the native "USB" Type-C port (`USBSerial`), so the laptop
+// (USB-to-serial bridge) and the native "USB" Type-C port, so the laptop
 // cable works in either socket. Wi-Fi keeps working at the same time.
 struct SerialPort {
   Stream& io;
@@ -24,13 +42,16 @@ struct SerialPort {
   uint32_t lastStatus = 0;
 };
 
-SerialPort g_ports[] = {{Serial, "uart"}, {USBSerial, "usb"}};
+SerialPort g_ports[] = {{UART_PORT, "uart"}, {USB_PORT, "usb"}};
 
 void controlTask(void*) {
   TickType_t wake = xTaskGetTickCount();
   const TickType_t period = pdMS_TO_TICKS(1000 / cfg::kControlHz);
   for (;;) {
     robot::controlTick();
+    // After a long lock (flash write, soft start) carry on at 50 Hz, do not replay the missed frames
+    // in a burst: that would make the arm lurch.
+    if (xTaskGetTickCount() - wake > 2 * period) wake = xTaskGetTickCount();
     vTaskDelayUntil(&wake, period);
   }
 }
@@ -54,7 +75,7 @@ void servicePort(SerialPort& p) {
   }
   if (p.status && millis() - p.lastStatus >= cfg::kStatusPeriodMs) {
     p.lastStatus = millis();
-    if (&p.io == &USBSerial && !USBSerial) {   // laptop unplugged or port closed
+    if (&p.io == &USB_PORT && !USB_PORT) {   // laptop unplugged or port closed
       p.status = false;
       return;
     }
@@ -65,9 +86,15 @@ void servicePort(SerialPort& p) {
 }  // namespace
 
 void setup() {
-  Serial.begin(115200);
-  USBSerial.setTxTimeoutMs(0);   // never stall the main loop when no laptop is listening
-  USBSerial.begin();
+  // Buffers hold whole JSON lines (a status line is about 500 bytes, a long program about 5 kB). The
+  // default 256 bytes would truncate them on the native USB port.
+  UART_PORT.setRxBufferSize(2048);
+  UART_PORT.setTxBufferSize(2048);
+  UART_PORT.begin(115200);
+  USB_PORT.setRxBufferSize(2048);
+  USB_PORT.setTxBufferSize(8192);
+  USB_PORT.setTxTimeoutMs(0);   // never stall the main loop when no laptop is listening
+  USB_PORT.begin();
   robot::begin();   // boot sequence incl. power-loss detection; servos are soft-started here
   xTaskCreatePinnedToCore(controlTask, "control", 8192, nullptr, configMAX_PRIORITIES - 2, nullptr, 1);
   net::begin();

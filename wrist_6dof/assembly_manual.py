@@ -84,7 +84,7 @@ def steps(P):
                          "4 vít M2.5 × 8 + long đen M3: VẶN bằng tua vít cho vít tự tạo ren trong lỗ mồi. Kẹt ngay đầu lỗ thì hơ nóng vít."]))
     S.append(dict(t="Gắn horn tròn lên servo J1", new=[("horn_J1", UP * 35), ("cscrew_J1", UP * 60)],
                   view=V(-50, 35), focus=["servo_J1", "horn_J1"], ghost=["Base"],
-                  notes=["QUAN TRỌNG: trước khi gắn horn, chạy code 'Set 90°' để đưa servo về đúng 90°.",
+                  notes=["QUAN TRỌNG: trước khi gắn horn, chạy sketch set_90 để đưa servo về đúng 90°.",
                          "Ấn horn tròn vào trục rồi bắt vít tâm (vít có sẵn trong túi phụ kiện servo).",
                          "Đáy Waist không có lỗ chừa tua vít ở tâm, nên phải bắt vít tâm TRƯỚC khi úp Waist lên."]))
     S.append(dict(t="Úp Waist lên horn J1", new=[("Waist", UP * 70)] + scr("w_J1_", 22) + scr("s_hJ1_", 40),
@@ -100,7 +100,7 @@ def steps(P):
                          "Bắt 4 vít M2.5 × 10 + long đen M3 qua bích, qua tai vào Waist. Dây servo ra ở khe sát đáy vỏ."]))
     S.append(dict(t="Gắn horn tròn lên servo J2", new=[("horn_J2", NS * 30), ("cscrew_J2", NS * 55)],
                   view=V(75, 15), focus=["horn_J2", "servo_J2"],
-                  notes=["Servo J2 phải đang ở 90° (chạy 'Set 90°').",
+                  notes=["Servo J2 phải đang ở 90° (chạy sketch set_90).",
                          "Ấn horn tròn vào trục, bắt vít tâm. Hai lỗ trên horn dùng để bắt Arm 01 nên xoay horn",
                          "sao cho 2 lỗ đối xứng nằm theo phương thẳng đứng."]))
     S.append(dict(t="Lắp Arm 01 lên vai", new=[("Arm01", NS * 70)] + scr("w_J2_", 25) + scr("s_hJ2_", 45),
@@ -411,7 +411,7 @@ def page_prep():
     d.text((40, 40), "Trước khi lắp", font=font(48, True), fill=(29, 78, 137))
     blocks = [
         ("1. Đưa cả 6 servo về 90°", [
-            "Nạp code 'Set 90°.ino' (thư mục Robotic arm codes) hoặc code ESP32, cắm từng servo vào cho chạy về 90°.",
+            "Nạp sketch set_90 cho ESP32-S3 (thư mục firmware/arduino/set_90), cắm từng servo vào cho chạy về 90°.",
             "Chỉ gắn horn khi servo đang ở 90°. Nếu gắn lệch, robot sẽ không thẳng ở tư thế giữa.",
             "Cấp điện cho servo từ mạch hạ áp 6.0V, KHÔNG cắm thẳng 12V (xem DANH_SACH_MUA_SAM)."]),
         ("2. Lỗ vít trên chi tiết in", [

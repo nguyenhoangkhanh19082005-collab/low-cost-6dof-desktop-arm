@@ -27,13 +27,14 @@ class RobotLink:
         """`serial_obj`: any object with write(bytes), readline() -> bytes and close(); used by tests."""
         if serial_obj is None:
             import serial  # pyserial
-            # dsrdtr/rtscts off and RTS released: on the "UART" socket RTS resets the ESP32.
+            # Release both lines: on the "UART" socket DTR alone holds GPIO0 (BOOT, the stop button)
+            # low, which stops and then parks the arm, and RTS alone holds the ESP32 in reset.
             serial_obj = serial.Serial()
             serial_obj.port = port
             serial_obj.baudrate = baud
             serial_obj.timeout = 0.2
             serial_obj.rts = False
-            serial_obj.dtr = True
+            serial_obj.dtr = False
             serial_obj.open()
         self.io = serial_obj
         self.timeout_s = timeout_s

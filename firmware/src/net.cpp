@@ -49,7 +49,7 @@ void serveFile() {
     f.close();
     return;
   }
-  g_http.send(404, "text/plain", "Not found. Upload the web UI: pio run -t uploadfs");
+  g_http.send(404, "text/plain", "Not found. Upload the web UI, see firmware/README.md");
 }
 
 void onWs(uint8_t client, WStype_t type, uint8_t* payload, size_t len) {

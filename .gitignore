@@ -60,3 +60,6 @@ vision/calib/*.bmp
 
 # Raw photos and videos; processed copies go to docs/images/ or a release
 media_goc/
+
+# Web page image for the Arduino IDE route (regenerate with firmware/make_web_image.py)
+firmware/arduino/giao_dien_web.bin

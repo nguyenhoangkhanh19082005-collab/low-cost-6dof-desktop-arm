@@ -42,8 +42,8 @@ bool park(String& err);
 bool ready(String& err);
 bool shutdown(String& err);         // park, then switch the servos off and mark a clean stop
 bool powerOn(String& err);          // soft-start the servos again after a shutdown
-bool recover(const String& action, String& err);
-bool stream(const motion::Pose& target, String& err);   // live sliders / ROS 2   // "resume" | "park" | "dismiss"
+bool recover(const String& action, String& err);        // "resume" | "park" | "dismiss"
+bool stream(const motion::Pose& target, String& err);   // live sliders / ROS 2
 void stop();
 bool acceptMotion(String& err);     // false in recovery / parked / fault modes
 void clearFault();

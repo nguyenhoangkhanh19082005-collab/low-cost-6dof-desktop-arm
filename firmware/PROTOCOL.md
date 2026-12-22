@@ -58,7 +58,7 @@ Chương trình lưu ở `/program.json` trong LittleFS.
 | Lệnh | Tham số | Ý nghĩa |
 |---|---|---|
 | `get_calib` | | Trả về `dir`, `scale`, `trim`, `pulse_min`, `pulse_max`, `limits` |
-| `set_calib` | cùng khoá với `kinematics/calibration.json` | Lưu vào flash |
+| `set_calib` | cùng khoá với `kinematics/calibration.json` | Lưu vào flash. Từ chối giá trị vô lý (scale ngoài 0,5–2, TRIM quá ±45°) |
 | `servo_raw` | `s` [6] | Đặt góc servo trực tiếp (vẫn kiểm tra giới hạn) |
 | `fb_raw` | | Đọc điện áp phản hồi (mV), nếu có lắp |
 | `set_fb` | `mv0` [6], `mv180` [6] | Lưu điện áp phản hồi ở 0° và 180° |

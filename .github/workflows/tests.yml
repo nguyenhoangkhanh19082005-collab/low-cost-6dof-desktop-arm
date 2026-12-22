@@ -47,8 +47,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install platformio ziglang
-      - name: Host tests
-        run: python firmware/test/host/run_host_test.py
       - name: Build for ESP32-S3
         working-directory: firmware
         run: pio run
+      - name: Host tests
+        run: python firmware/test/host/run_host_test.py
+      - name: Arduino IDE sketch matches the sources
+        run: python firmware/make_arduino_sketch.py --check

@@ -151,7 +151,7 @@ Sau khi in:
 
 ## 7. Lắp ráp (đúng thứ tự)
 
-> Bước 0: chạy servo J4, J5, J6 về **90°** (`Set 90°.ino` hoặc code ESP32) rồi mới gắn horn.
+> Bước 0: chạy servo J4, J5, J6 về **90°** (sketch `firmware/arduino/set_90`) rồi mới gắn horn.
 
 1. **J4:** cắt horn 2 cánh còn ≤ 22 mm. Gắn lên trục J4 với vít tâm, cánh horn nằm ngang.
 2. **Part A → horn J4 (2 vít M2 × 6):** úp đĩa part A lên horn (horn nằm trong rãnh). Bắt 2 vít M2 × 6 qua 2 rãnh bên vào lỗ horn. Mồi trước bằng mũi khoan 1.5 mm nếu cần.

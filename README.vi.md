@@ -38,6 +38,7 @@ Mở <http://127.0.0.1:8765>. Trang chạy sẵn ở chế độ **Mô phỏng**
 | Mua linh kiện | [Danh sách mua sắm](DANH_SACH_MUA_SAM.md) |
 | Lắp ráp | [Sách lắp ráp 26 trang](HUONG_DAN_LAP_RAP_ROBOT_6DOF.pdf) và [22 ảnh động từng bước](wrist_6dof/out/huong_dan_lap/gif) |
 | Đấu dây, hàn mạch | [Sơ đồ mạch](SO_DO_MACH_DIEN_ROBOT_6DOF.pdf) |
+| Nạp bằng Arduino IDE và chạy robot lần đầu | [Hướng dẫn nạp và chạy](HUONG_DAN_NAP_VA_CHAY_ROBOT.md) |
 | Nạp và vận hành ESP32-S3 | [Hướng dẫn firmware](firmware/README.md) |
 | Gửi lệnh từ chương trình riêng | [Giao thức JSON](firmware/PROTOCOL.md) |
 | Hiểu phần động học và hiệu chỉnh | [Động học](kinematics/README.md) |

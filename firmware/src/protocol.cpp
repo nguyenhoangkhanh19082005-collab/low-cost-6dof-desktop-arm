@@ -224,7 +224,11 @@ String handle(const String& line) {
           c.limits[i][0] = a["joint_limits_deg"][i][0];
           c.limits[i][1] = a["joint_limits_deg"][i][1];
         }
-      robot::setCalibration(c);
+      ok = c.pulseMinUs >= 400 && c.pulseMaxUs <= 2600 && c.pulseMaxUs - c.pulseMinUs >= 500;
+      for (int i = 0; i < rk::kServos; ++i) ok = ok && c.scale[i] > 0.5f && c.scale[i] < 2 && fabs(c.trim[i]) <= 45;
+      for (int i = 0; i < rk::kJoints; ++i) ok = ok && c.limits[i][0] < c.limits[i][1];
+      if (ok) robot::setCalibration(c);
+      else err = "calibration values out of range";
     } else if (!strcmp(cmd, "fb_raw")) {
       float mv[6];
       robot::readFeedbackMv(mv);

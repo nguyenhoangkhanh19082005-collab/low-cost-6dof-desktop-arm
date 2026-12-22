@@ -27,8 +27,10 @@ export class SerialLink {
   async open() {
     try {
       await this.port.open({ baudRate: 115200 });
-      // Keep RTS released: on the "UART" socket RTS drives the ESP32 reset line.
-      await this.port.setSignals({ dataTerminalReady: true, requestToSend: false }).catch(() => {});
+      // Release both lines. On the "UART" socket DTR alone holds GPIO0 (BOOT, the stop button) low and
+      // RTS alone holds the ESP32 in reset. RTS goes first so that the reset state is never passed.
+      await this.port.setSignals({ requestToSend: false }).catch(() => {});
+      await this.port.setSignals({ dataTerminalReady: false }).catch(() => {});
     } catch (e) {
       this.emit({ t: "link", connected: false, error: String(e.message || e) });
       return;
