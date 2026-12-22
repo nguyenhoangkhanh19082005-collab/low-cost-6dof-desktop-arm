@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>robot6dof · Digital twin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <strong>robot6dof</strong>
+      <span>bản sao số</span>
+    </div>
+    <div class="links" role="group" aria-label="Cách điều khiển">
+      <button data-link="sim" aria-pressed="true">Mô phỏng</button>
+      <button data-link="usb" aria-pressed="false" title="Cáp Type-C cắm vào laptop">USB</button>
+      <button data-link="wifi" aria-pressed="false">Wi-Fi</button>
+    </div>
+    <div class="link" id="link" data-state="sim">
+      <span class="dot"></span><span id="link-text">Mô phỏng</span>
+    </div>
+    <div class="mode" id="mode">Đang nghỉ</div>
+    <button class="stop" id="stop" title="Dừng mọi chuyển động (phím Space)">Dừng</button>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Mô hình 3D của cánh tay">
+      <canvas id="view"></canvas>
+
+      <div class="banner" id="banner" hidden>
+        <div>
+          <strong id="banner-title">Mất điện khi đang làm việc</strong>
+          <p id="banner-text">Cánh tay đang giữ tư thế cuối cùng trước khi mất điện.</p>
+        </div>
+        <div class="banner-actions">
+          <button data-recover="resume" class="primary">Tiếp tục chương trình</button>
+          <button data-recover="park">Nhấc lên và về PARK</button>
+          <button data-recover="dismiss" class="quiet">Bỏ qua</button>
+        </div>
+      </div>
+
+      <div class="readout" id="readout">
+        <div><span>X</span><b id="r-x">0</b></div>
+        <div><span>Y</span><b id="r-y">0</b></div>
+        <div><span>Z</span><b id="r-z">0</b></div>
+        <div><span>Kẹp</span><b id="r-gap">0</b></div>
+      </div>
+
+      <div class="views" role="group" aria-label="Góc nhìn">
+        <button data-view="iso">3/4</button>
+        <button data-view="front">Trước</button>
+        <button data-view="side">Cạnh</button>
+        <button data-view="top">Trên</button>
+      </div>
+
+      <p class="toast" id="toast" role="status" hidden></p>
+    </section>
+
+    <aside class="panel">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="joints" aria-selected="true">Khớp</button>
+        <button role="tab" data-tab="cart">Toạ độ</button>
+        <button role="tab" data-tab="prog">Chương trình</button>
+        <button role="tab" data-tab="sys">Hệ thống</button>
+      </nav>
+
+      <!-- Joints -->
+      <section class="tab" id="tab-joints">
+        <p class="hint">Kéo thanh trượt để xem trước tư thế mới (bóng màu hổ phách), rồi bấm Thực hiện.</p>
+        <div id="joint-rows"></div>
+        <label class="switch"><input type="checkbox" id="live"> Điều khiển trực tiếp khi kéo</label>
+        <p class="ik" id="joint-msg" role="status"></p>
+        <div class="actions">
+          <button class="primary" id="apply-joints" disabled>Thực hiện</button>
+          <button id="cancel-joints" disabled>Huỷ xem trước</button>
+        </div>
+      </section>
+
+      <!-- Cartesian -->
+      <section class="tab" id="tab-cart" hidden>
+        <p class="hint">Nhập điểm cần tới của tâm kẹp, hoặc bật chọn điểm rồi bấm lên mặt bàn.</p>
+        <div class="xyz">
+          <label>X <input type="number" id="cx" step="1" value="180"></label>
+          <label>Y <input type="number" id="cy" step="1" value="0"></label>
+          <label>Z <input type="number" id="cz" step="1" value="40"></label>
+        </div>
+        <label class="field">Hướng kẹp
+          <select id="approach">
+            <option value="down">Thẳng từ trên xuống</option>
+            <option value="tilt">Nghiêng 45° ra xa robot</option>
+            <option value="flat">Nằm ngang, hướng ra xa robot</option>
+          </select>
+        </label>
+        <label class="field">Độ mở kẹp <output id="cgap-out">30 mm</output>
+          <input type="range" id="cgap" min="1.7" max="35.5" step="0.5" value="30">
+        </label>
+        <label class="switch"><input type="checkbox" id="pick"> Chọn điểm trên mặt bàn</label>
+        <p class="ik" id="ik-msg"></p>
+        <div class="actions">
+          <button class="primary" id="go-pose">Di chuyển</button>
+          <button id="go-line">Đi thẳng tới điểm</button>
+        </div>
+        <h3>Nhích tâm kẹp</h3>
+        <div class="jog">
+          <div class="steps" role="group" aria-label="Bước nhích">
+            <button data-step="1">1 mm</button><button data-step="5" class="on">5 mm</button><button data-step="20">20 mm</button>
+          </div>
+          <div class="pad">
+            <button data-jog="0,1,0">Y+</button><button data-jog="0,0,1">Z+</button>
+            <button data-jog="-1,0,0">X−</button><button data-jog="1,0,0">X+</button>
+            <button data-jog="0,-1,0">Y−</button><button data-jog="0,0,-1">Z−</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Program -->
+      <section class="tab" id="tab-prog" hidden>
+        <p class="hint">Đưa cánh tay tới từng điểm rồi ghi lại. Chương trình được lưu trong robot.</p>
+        <div class="record">
+          <label class="switch"><input type="checkbox" id="rec-linear"> Đi thẳng tới điểm này</label>
+          <label class="field inline">Dừng <input type="number" id="rec-dwell" min="0" max="10" step="0.5" value="0"> s</label>
+          <button class="primary" id="rec-add">Ghi tư thế hiện tại</button>
+        </div>
+        <ol class="steps-list" id="prog-list"></ol>
+        <p class="empty" id="prog-empty">Chưa có điểm nào. Di chuyển cánh tay rồi bấm Ghi tư thế hiện tại.</p>
+        <div class="actions">
+          <button class="primary" id="play">Chạy</button>
+          <button id="play-loop">Chạy lặp</button>
+          <button class="quiet danger" id="prog-clear">Xoá chương trình</button>
+        </div>
+      </section>
+
+      <!-- System -->
+      <section class="tab" id="tab-sys" hidden>
+        <h3>Tư thế</h3>
+        <div class="actions">
+          <button id="park">Về PARK</button>
+          <button id="ready">Về READY</button>
+        </div>
+        <p class="hint">PARK: cánh tay gập thấp, kẹp cách bàn khoảng 25 mm. Servo không có phanh, nên khi mất điện cánh tay chỉ sụp xuống rồi tì lên mặt bàn. Hãy về PARK trước khi tắt nguồn.</p>
+        <h3>Servo</h3>
+        <div class="actions">
+          <button id="shutdown">Về PARK rồi tắt servo</button>
+          <button id="power-on">Bật servo</button>
+        </div>
+        <div class="actions sim-only">
+          <button class="quiet" id="sim-cut">Giả lập mất điện</button>
+        </div>
+        <h3>Hiệu chỉnh servo</h3>
+        <table class="cal">
+          <thead><tr><th>Servo</th><th>Chiều</th><th>Lệch (°)</th><th>Tỉ lệ</th></tr></thead>
+          <tbody id="cal-rows"></tbody>
+        </table>
+        <div class="actions">
+          <button id="cal-read">Đọc từ robot</button>
+          <button class="primary" id="cal-save">Lưu vào robot</button>
+        </div>
+        <h3>Kết nối</h3>
+        <p class="hint">Chọn cách điều khiển ở thanh trên cùng. USB cần Chrome hoặc Edge và giao diện mở từ laptop (MO_GIAO_DIEN.cmd).</p>
+        <label class="field">Địa chỉ Wi-Fi của robot <input type="text" id="ws-url" spellcheck="false"></label>
+        <div class="actions">
+          <button id="usb-other">Chọn cổng USB khác</button>
+        </div>
+        <h3>Trạng thái</h3>
+        <dl class="diag" id="diag"></dl>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

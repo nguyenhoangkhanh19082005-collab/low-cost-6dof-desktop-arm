@@ -1,0 +1,424 @@
+{
+ "meshes": [
+  {
+   "file": "l0_00.stl",
+   "link": 0,
+   "color": [
+    0.32,
+    0.33,
+    0.37
+   ],
+   "anim": null
+  },
+  {
+   "file": "l0_01.stl",
+   "link": 0,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "anim": null
+  },
+  {
+   "file": "l0_02.stl",
+   "link": 0,
+   "color": [
+    0.13,
+    0.13,
+    0.15
+   ],
+   "anim": null
+  },
+  {
+   "file": "l1_03.stl",
+   "link": 1,
+   "color": [
+    0.95,
+    0.55,
+    0.15
+   ],
+   "anim": null
+  },
+  {
+   "file": "l1_04.stl",
+   "link": 1,
+   "color": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "anim": null
+  },
+  {
+   "file": "l1_05.stl",
+   "link": 1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "anim": null
+  },
+  {
+   "file": "l1_06.stl",
+   "link": 1,
+   "color": [
+    0.55,
+    0.57,
+    0.62
+   ],
+   "anim": null
+  },
+  {
+   "file": "l1_07.stl",
+   "link": 1,
+   "color": [
+    0.13,
+    0.13,
+    0.15
+   ],
+   "anim": null
+  },
+  {
+   "file": "l1_08.stl",
+   "link": 1,
+   "color": [
+    0.93,
+    0.93,
+    0.95
+   ],
+   "anim": null
+  },
+  {
+   "file": "l2_09.stl",
+   "link": 2,
+   "color": [
+    0.2,
+    0.5,
+    0.9
+   ],
+   "anim": null
+  },
+  {
+   "file": "l2_10.stl",
+   "link": 2,
+   "color": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "anim": null
+  },
+  {
+   "file": "l2_11.stl",
+   "link": 2,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "anim": null
+  },
+  {
+   "file": "l2_12.stl",
+   "link": 2,
+   "color": [
+    0.55,
+    0.57,
+    0.62
+   ],
+   "anim": null
+  },
+  {
+   "file": "l3_13.stl",
+   "link": 3,
+   "color": [
+    0.25,
+    0.7,
+    0.35
+   ],
+   "anim": null
+  },
+  {
+   "file": "l3_14.stl",
+   "link": 3,
+   "color": [
+    0.13,
+    0.13,
+    0.15
+   ],
+   "anim": null
+  },
+  {
+   "file": "l3_15.stl",
+   "link": 3,
+   "color": [
+    0.93,
+    0.93,
+    0.95
+   ],
+   "anim": null
+  },
+  {
+   "file": "l3_16.stl",
+   "link": 3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "anim": null
+  },
+  {
+   "file": "l3_17.stl",
+   "link": 3,
+   "color": [
+    0.55,
+    0.57,
+    0.62
+   ],
+   "anim": null
+  },
+  {
+   "file": "l4_18.stl",
+   "link": 4,
+   "color": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "anim": null
+  },
+  {
+   "file": "l4_19.stl",
+   "link": 4,
+   "color": [
+    0.55,
+    0.57,
+    0.62
+   ],
+   "anim": null
+  },
+  {
+   "file": "l4_20.stl",
+   "link": 4,
+   "color": [
+    0.25,
+    0.5,
+    0.95
+   ],
+   "anim": null
+  },
+  {
+   "file": "l4_21.stl",
+   "link": 4,
+   "color": [
+    0.13,
+    0.13,
+    0.15
+   ],
+   "anim": null
+  },
+  {
+   "file": "l4_22.stl",
+   "link": 4,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "anim": null
+  },
+  {
+   "file": "l5_23.stl",
+   "link": 5,
+   "color": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "anim": null
+  },
+  {
+   "file": "l5_24.stl",
+   "link": 5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "anim": null
+  },
+  {
+   "file": "l5_25.stl",
+   "link": 5,
+   "color": [
+    0.55,
+    0.57,
+    0.62
+   ],
+   "anim": null
+  },
+  {
+   "file": "l5_26.stl",
+   "link": 5,
+   "color": [
+    1.0,
+    0.6,
+    0.15
+   ],
+   "anim": null
+  },
+  {
+   "file": "l5_27.stl",
+   "link": 5,
+   "color": [
+    0.13,
+    0.13,
+    0.15
+   ],
+   "anim": null
+  },
+  {
+   "file": "l5_28.stl",
+   "link": 5,
+   "color": [
+    0.7,
+    0.72,
+    0.78
+   ],
+   "anim": null
+  },
+  {
+   "file": "l5_29.stl",
+   "link": 5,
+   "color": [
+    0.96,
+    0.96,
+    0.96
+   ],
+   "anim": "drive"
+  },
+  {
+   "file": "l5_30.stl",
+   "link": 5,
+   "color": [
+    0.55,
+    0.57,
+    0.62
+   ],
+   "anim": "drive"
+  },
+  {
+   "file": "l5_31.stl",
+   "link": 5,
+   "color": [
+    0.95,
+    0.85,
+    0.2
+   ],
+   "anim": "drive"
+  },
+  {
+   "file": "l5_32.stl",
+   "link": 5,
+   "color": [
+    0.95,
+    0.85,
+    0.2
+   ],
+   "anim": "idler"
+  },
+  {
+   "file": "l5_33.stl",
+   "link": 5,
+   "color": [
+    0.3,
+    0.8,
+    0.35
+   ],
+   "anim": "jaw_a"
+  },
+  {
+   "file": "l5_34.stl",
+   "link": 5,
+   "color": [
+    0.7,
+    0.72,
+    0.78
+   ],
+   "anim": "jaw_a"
+  },
+  {
+   "file": "l5_35.stl",
+   "link": 5,
+   "color": [
+    0.3,
+    0.8,
+    0.35
+   ],
+   "anim": "jaw_b"
+  },
+  {
+   "file": "l5_36.stl",
+   "link": 5,
+   "color": [
+    0.7,
+    0.72,
+    0.78
+   ],
+   "anim": "jaw_b"
+  },
+  {
+   "file": "l5_37.stl",
+   "link": 5,
+   "color": [
+    0.9,
+    0.8,
+    0.25
+   ],
+   "anim": "link_a"
+  },
+  {
+   "file": "l5_38.stl",
+   "link": 5,
+   "color": [
+    0.9,
+    0.8,
+    0.25
+   ],
+   "anim": "link_b"
+  }
+ ],
+ "gripper": {
+  "R": [
+   [
+    0.9980450717025494,
+    -0.06249827446338385,
+    -2.3223959938120293e-05
+   ],
+   [
+    2.326945003815013e-05,
+    -7.512696559494912e-19,
+    0.9999999997292662
+   ],
+   [
+    -0.06249827444646347,
+    -0.9980450719727537,
+    1.454300475098155e-06
+   ]
+  ],
+  "origin": [
+   81.34824312218794,
+   12.500747580175423,
+   204.22369110160227
+  ],
+  "XG": 53.0,
+  "GCD": 17.5,
+  "LINK_FX": 65.0,
+  "CRANK_L": 24.0,
+  "PSI_REF": 40.0,
+  "J6_ASSEMBLY": 10.0
+ }
+}
