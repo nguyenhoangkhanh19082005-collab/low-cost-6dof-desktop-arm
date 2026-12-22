@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Kinematics and vision (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy matplotlib yourdfpy pytest
+      - name: Kinematics, collision and URDF
+        working-directory: kinematics
+        run: python -m pytest -q -rs
+      - name: Camera to robot geometry and pick planning
+        working-directory: vision
+        run: python -m pytest -q -rs
+
+  digital-twin:
+    name: Digital twin (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node digital_twin/test/test_kinematics.mjs
+      - run: node digital_twin/test/test_sim.mjs
+      - run: node digital_twin/test/test_serial.mjs
+
+  firmware:
+    name: Firmware (host tests and ESP32-S3 build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio ziglang
+      - name: Host tests
+        run: python firmware/test/host/run_host_test.py
+      - name: Build for ESP32-S3
+        working-directory: firmware
+        run: pio run
