@@ -1,0 +1,52 @@
+PHIẾU IN 3D - CÁNH TAY ROBOT 6 BẬC
+==================================
+
+Gói này có 14 file STL, mỗi file in đúng 1 cái (tổng 14 chi tiết).
+Mọi file đã được đặt sẵn trên mặt bàn in: mặt dưới của chi tiết = mặt bàn in.
+Chỉ cần mở bằng slicer (Bambu Studio / PrusaSlicer / Cura / Orca), KHÔNG cần xoay lại.
+File 00_anh_*.png để xem trước hình dạng.
+
+VẬT LIỆU: PLA (hoặc PETG). Màu tùy ý.
+Ước tính tổng nhựa: khoảng 265-315 g (đã tính support và hao hụt).
+
+
+THÔNG SỐ CHUNG
+--------------
+- Đầu phun 0.4 mm, lớp 0.2 mm
+- 4 vách (wall loops = 4)
+- Trên / dưới: 5 lớp
+- Infill: kiểu gyroid. % infill của mỗi chi tiết ghi ngay ở cuối tên file (ví dụ ..._INFILL_40.stl = 40%)
+- Brim 3-5 mm cho chi tiết cao hoặc đáy nhỏ (05, 06)
+- KHÔNG scale file (giữ 100%)
+
+
+DANH SÁCH CHI TIẾT
+------------------
+STT  File                                                SL  Kích thước (mm)    Infill  Support
+01   01_Base_IN_1_CAI_INFILL_30.stl                      1   121 x 121 x 56     30%     không cần
+02   02_Waist_IN_1_CAI_INFILL_40.stl                     1   97 x 97 x 65       40%     CÓ (tree, chỉ dưới giá đỡ vai)
+03   03_Arm01_IN_1_CAI_INFILL_40.stl                     1   45 x 162 x 21      40%     tùy slicer báo (thường không cần)
+04   04_Arm02_IN_1_CAI_INFILL_30.stl                     1   38 x 115 x 27      30%     CÓ (tree, chạm bàn)
+05   05_W1_partA_IN_1_CAI_INFILL_40.stl                  1   31 x 26 x 36       40%     không cần, nên có brim
+06   06_W2_partB_IN_1_CAI_INFILL_40.stl                  1   53 x 46 x 49       40%     CÓ (tree, chỉ dưới tay trên đang treo)
+07   07_W3_banh_rang_chu_dong_IN_1_CAI_INFILL_60.stl     1   29 x 32 x 6        60%     không cần
+08   08_W4_banh_rang_bi_dong_IN_1_CAI_INFILL_60.stl      1   29 x 32 x 6        60%     không cần
+09a  09a_W5_thanh_noi_so1_IN_1_CAI_INFILL_100.stl        1   31 x 7 x 4         100%    không cần
+09b  09b_W5_thanh_noi_so2_IN_1_CAI_INFILL_100.stl        1   31 x 7 x 4         100%    không cần
+10   10_W6a_ngam_kep_trai_IN_1_CAI_INFILL_40.stl         1   42 x 18 x 16       40%     không cần
+11   11_W6b_ngam_kep_phai_IN_1_CAI_INFILL_40.stl         1   42 x 18 x 16       40%     không cần
+12   12_C1_vo_servo_vai_J2_IN_1_CAI_INFILL_20.stl        1   55 x 24 x 29       20%     không cần (nóc vỏ là cầu ~20 mm)
+13   13_C2_vo_servo_khuyu_J3_IN_1_CAI_INFILL_20.stl      1   50 x 24 x 29       20%     CÓ (tree, chỉ dưới mép vỏ đang treo)
+
+Lưu ý riêng:
+- 07, 08 (bánh răng): nếu được, in lớp mỏng 0.12-0.16 mm để răng mịn hơn. Tắt "ironing" ở mặt răng.
+- 09a, 09b (thanh nối): 2 file giống hệt nhau, in mỗi file 1 cái. Chi tiết nhỏ, nên in đặc 100%.
+- 10, 11 (2 ngàm kẹp): đối xứng nhau, phải in đủ CẢ HAI file (không in 2 lần cùng 1 file).
+- 12, 13 (vỏ bọc servo): chi tiết trang trí, thành mỏng 1.4 mm -> nên chọn 3 vách (wall loops = 3) để vỏ đặc thành.
+  Có thể in màu khác (ví dụ trắng) cho đẹp.
+- 01-04 là chi tiết gốc của tác giả (kênh Mad Scientist), đã xoay thẳng và đặt sẵn trên bàn in.
+  Nếu slicer gợi ý hướng khác ít support hơn thì cứ đổi, miễn không scale.
+
+NHỜ GỬI KÈM: khoảng 30 cm sợi nhựa 1.75 mm (dùng làm chốt khớp cho tay kẹp).
+
+Cảm ơn bạn!
