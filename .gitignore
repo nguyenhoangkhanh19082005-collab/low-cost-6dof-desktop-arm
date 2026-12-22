@@ -1,0 +1,62 @@
+# ---- Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ---- ROS 2 build artefacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# ---- Generated / large outputs (regenerate with the scripts)
+wrist_6dof/out/*
+!wrist_6dof/out/huong_dan_lap/
+!wrist_6dof/out/render_*.png
+!wrist_6dof/out/C*.step
+!wrist_6dof/out/W*.step
+wrist_6dof/out/W0_*
+kinematics/out/check_report.txt
+*.zip
+
+# ---- Original "Mad Scientist" 4-axis design files.
+# Not redistributed until the author's licence allows it. Credit and link in README.md,
+# how to add them locally in docs/ORIGINAL_FILES.md.
+Robotic arm stl files/
+Robotic arm codes-*/
+Pcb files-*/
+GOI_IN_3D_robot6dof/01_Base_*.stl
+GOI_IN_3D_robot6dof/02_Waist_*.stl
+GOI_IN_3D_robot6dof/03_Arm01_*.stl
+GOI_IN_3D_robot6dof/04_Arm02_*.stl
+# Exact meshes that contain those parts (meshes_public/ is the published set)
+digital_twin/meshes/
+
+# ---- One-off reprint pack; the same files are in GOI_IN_3D_robot6dof/
+GOI_IN_LAI_PART_B_W3/
+
+# ---- Local calibration of one physical robot (keep private, or commit deliberately)
+kinematics/calibration.json
+kinematics/calibration_data.csv
+
+# ---- OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Firmware build output and the packed web UI (regenerate with digital_twin/build.py)
+firmware/.pio/
+firmware/data/
+node_modules/
+firmware/test/host/*.exe
+firmware/test/host/*.pdb
+firmware/test/host/host_test_*
+
+# Per-bench vision calibration and pictures
+vision/calib/*.png
+vision/calib/*.bmp
+
+# Raw photos and videos; processed copies go to docs/images/ or a release
+media_goc/

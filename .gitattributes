@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.stl binary
+*.step binary
+*.pdf binary
+*.png binary
+*.gif binary
+*.woff2 binary
+digital_twin/vendor/** linguist-vendored
+digital_twin/test/test_vectors.json linguist-generated
+firmware/test/host/*_vectors.h linguist-generated

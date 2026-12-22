@@ -1,0 +1,13 @@
+# Kinematics, calibration, tests
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.8
+yourdfpy>=0.0.56
+pytest>=8.0
+
+# CAD, rendering and document generation (wrist_6dof/, check_kinematics.py, tools/)
+cadquery>=2.4
+vtk>=9.3
+pillow>=10.0
+reportlab>=4.0
+pymupdf>=1.24
